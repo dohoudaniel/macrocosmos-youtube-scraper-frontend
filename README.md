@@ -1,73 +1,136 @@
-# Welcome to your Lovable project
 
-## Project info
+# Macrocosmos YouTube Scraper
 
-**URL**: https://lovable.dev/projects/d1fece26-b620-4557-8d89-03df58013958
+A production-ready frontend application for scraping YouTube video and channel data. This application connects to the Macrocosmos YouTube Scraper API to extract valuable information from YouTube videos and channels.
 
-## How can I edit this code?
+## Features
 
-There are several ways of editing your application.
+- **Video Scraping**: Extract data from any YouTube video
+- **Channel Scraping**: Extract data from any YouTube channel
+- **Responsive Design**: Works on all device sizes
+- **Error Handling**: Graceful error handling and user feedback
+- **Loading States**: Visual feedback during API requests
 
-**Use Lovable**
+## Tech Stack
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/d1fece26-b620-4557-8d89-03df58013958) and start prompting.
+- React with Vite
+- TypeScript
+- Tailwind CSS
+- Axios for HTTP requests
 
-Changes made via Lovable will be committed automatically to this repo.
+## Getting Started
 
-**Use your preferred IDE**
+### Prerequisites
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+- Node.js (v14+)
+- npm or yarn
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+### Installation
 
-Follow these steps:
+1. Clone the repository:
+```bash
+git clone https://github.com/yourusername/macrocosmos-youtube-scraper.git
+cd macrocosmos-youtube-scraper
+```
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+2. Install dependencies:
+```bash
+npm install
+```
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+3. Create a `.env` file in the root directory with the following variables:
+```
+VITE_API_BASE=https://macrocosmos-youtube-scraper.onrender.com
+VITE_API_KEY=your_api_key_here
+```
 
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+4. Start the development server:
+```bash
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+The app will be available at http://localhost:5173 (or another port if 5173 is in use).
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## Environment Variables
 
-**Use GitHub Codespaces**
+| Variable | Description | Default |
+|----------|-------------|---------|
+| `VITE_API_BASE` | Base URL for the backend API | https://macrocosmos-youtube-scraper.onrender.com |
+| `VITE_API_KEY` | API key for authentication | (Required, no default) |
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+## Building for Production
 
-## What technologies are used for this project?
+To create a production build:
 
-This project is built with:
+```bash
+npm run build
+```
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+The build artifacts will be stored in the `dist/` directory.
 
-## How can I deploy this project?
+## Deployment
 
-Simply open [Lovable](https://lovable.dev/projects/d1fece26-b620-4557-8d89-03df58013958) and click on Share -> Publish.
+You can deploy this application on any static hosting service like Netlify, Vercel, or GitHub Pages.
 
-## Can I connect a custom domain to my Lovable project?
+### Deploying to Netlify
 
-Yes, you can!
+1. Connect your repository to Netlify
+2. Set the build command to `npm run build`
+3. Set the publish directory to `dist`
+4. Add the environment variables (`VITE_API_BASE` and `VITE_API_KEY`)
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+### Deploying to Vercel
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+1. Connect your repository to Vercel
+2. Set the Framework Preset to "Vite"
+3. Add the environment variables (`VITE_API_BASE` and `VITE_API_KEY`)
+
+## Project Structure
+
+```
+src/
+├── api.ts           # Axios setup + API functions
+├── components/      # Reusable components
+│   ├── ApiKeyBanner.tsx  # Warning for missing API key
+│   ├── ChannelForm.tsx   # Channel scraping form
+│   ├── ErrorAlert.tsx    # Error display component
+│   ├── ResultCard.tsx    # Displays scraping results
+│   ├── Spinner.tsx       # Loading indicator
+│   └── VideoForm.tsx     # Video scraping form
+└── pages/
+    └── Index.tsx    # Main application page
+```
+
+## API Documentation
+
+The application connects to the Macrocosmos YouTube Scraper API at `https://macrocosmos-youtube-scraper.onrender.com`. The API requires authentication using an API key passed in the `X-Api-Key` header.
+
+### Available Endpoints
+
+#### Video Scraping
+
+```
+POST /scrape/video
+Content-Type: application/json
+X-Api-Key: your_api_key
+
+{
+  "video_id": "dQw4w9WgXcQ"
+}
+```
+
+#### Channel Scraping
+
+```
+POST /scrape/channel
+Content-Type: application/json
+X-Api-Key: your_api_key
+
+{
+  "channel_id": "UCsBjURrPoezykLs9EqgamOA"
+}
+```
+
+## License
+
+[MIT](LICENSE)
