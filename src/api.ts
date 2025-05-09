@@ -1,4 +1,3 @@
-
 /**
  * API client for the Macrocosmos YouTube Scraper
  * 
@@ -9,7 +8,7 @@
 import axios from 'axios';
 
 // Use environment variables for API configuration
-const API_BASE = import.meta.env.VITE_API_BASE || 'https://macrocosmos-youtube-scraper.onrender.com/api';
+const API_BASE = import.meta.env.VITE_API_BASE || 'https://macrocosmos-youtube-scraper-backend.onrender.com';
 const API_KEY = import.meta.env.VITE_API_KEY || '';
 
 // Create an axios instance with default configuration
@@ -30,7 +29,7 @@ export const api = axios.create({
 export const scrapeVideo = (videoId: string) => {
   // Extract video ID if a full URL was provided
   const extractedId = extractVideoId(videoId);
-  return api.post('/scrape/video', { video_id: extractedId });
+  return api.post('/api/scrape/video', { video_id: extractedId });
 };
 
 /**
@@ -42,7 +41,7 @@ export const scrapeVideo = (videoId: string) => {
 export const scrapeChannel = (channelId: string) => {
   // Extract channel ID if a full URL was provided
   const extractedId = extractChannelId(channelId);
-  return api.post('/scrape/channel', { channel_id: extractedId });
+  return api.post('/api/scrape/channel', { channel_id: extractedId });
 };
 
 /**
