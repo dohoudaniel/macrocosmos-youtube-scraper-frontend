@@ -9,7 +9,7 @@
 import axios from 'axios';
 
 // Use environment variables for API configuration
-const API_BASE = import.meta.env.VITE_API_BASE || 'https://macrocosmos-youtube-scraper.onrender.com';
+const API_BASE = import.meta.env.VITE_API_BASE || 'https://macrocosmos-youtube-scraper.onrender.com/api';
 const API_KEY = import.meta.env.VITE_API_KEY || '';
 
 // Create an axios instance with default configuration
