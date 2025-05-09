@@ -4,6 +4,7 @@ import { scrapeVideo } from '../api';
 import Spinner from './Spinner';
 import ErrorAlert from './ErrorAlert';
 import ResultCard from './ResultCard';
+import { Search } from 'lucide-react';
 
 /**
  * Form component for scraping YouTube videos
@@ -54,7 +55,7 @@ const VideoForm = () => {
     <div className="w-full max-w-3xl mx-auto">
       <form onSubmit={handleSubmit} className="mb-6">
         <div className="mb-4">
-          <label htmlFor="videoInput" className="block text-sm font-medium text-gray-700 mb-1">
+          <label htmlFor="videoInput" className="block text-sm font-medium text-[#404059] mb-1">
             YouTube Video URL or ID
           </label>
           <div className="flex">
@@ -64,18 +65,19 @@ const VideoForm = () => {
               value={videoInput}
               onChange={(e) => setVideoInput(e.target.value)}
               placeholder="https://www.youtube.com/watch?v=dQw4w9WgXcQ"
-              className="flex-1 px-4 py-2 border border-gray-300 rounded-l-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500 focus:outline-none transition-colors"
+              className="flex-1 px-4 py-2 border border-[#C2B8BE] rounded-l-md focus:ring-2 focus:ring-[#E34C4E] focus:border-[#E34C4E] focus:outline-none transition-colors"
               disabled={loading}
             />
             <button
               type="submit"
-              className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-r-md font-medium transition-colors disabled:opacity-70 disabled:cursor-not-allowed"
+              className="bg-[#E34C4E] hover:bg-[#404059] text-white px-4 py-2 rounded-r-md font-medium transition-colors disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center"
               disabled={loading}
             >
+              <Search className="h-4 w-4 mr-2" />
               Scrape Video
             </button>
           </div>
-          <p className="text-sm text-gray-500 mt-1">
+          <p className="text-sm text-[#818595] mt-1">
             Enter a full YouTube video URL or just the video ID
           </p>
         </div>
