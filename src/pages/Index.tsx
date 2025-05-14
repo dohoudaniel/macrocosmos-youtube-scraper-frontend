@@ -83,7 +83,7 @@ const Index = () => {
               rel="noopener noreferrer"
               className="text-sm text-macrocosmos-primary hover:text-macrocosmos-secondary hover:underline transition-colors hidden sm:block"
             >
-              Explore Macrocosmos Constellation
+              Back To Constellation
             </a>
           </div>
         </div>
