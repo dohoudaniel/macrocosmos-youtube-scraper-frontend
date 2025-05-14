@@ -75,7 +75,7 @@ const Index = () => {
           <div className="flex items-center justify-between h-16">
             <div className="flex items-center space-x-3">
               <img src="/logo.png" alt="Macrocosmos Logo" className="h-8 w-8" />
-              <h1 className="text-xl font-bold">YT Scraper</h1>
+              <h1 className="text-xl font-bold">Gravity YouTube Scraper</h1>
             </div>
             <a 
               href="https://www.macrocosmos.ai/" 
